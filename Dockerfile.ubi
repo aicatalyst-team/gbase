@@ -1,0 +1,32 @@
+FROM registry.access.redhat.com/ubi9/python-312
+
+WORKDIR /opt/app-root/src
+
+# Copy dependency file first (layer caching)
+COPY requirements.txt .
+
+# Install dependencies (include fastapi which is imported but missing from requirements.txt)
+RUN pip install --no-cache-dir -r requirements.txt fastapi
+
+# Copy application code
+COPY main.py .
+COPY lib/ ./lib/
+COPY tools/ ./tools/
+COPY editions/ ./editions/
+COPY assets/ ./assets/
+
+# Create writable data directory
+RUN mkdir -p data/archive_trash data/metrics data/mirror
+
+# OpenShift compatibility: allow arbitrary UID
+USER 0
+RUN chgrp -R 0 /opt/app-root/src && chmod -R g=u /opt/app-root/src
+USER 1001
+
+EXPOSE 8440
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    FEISHU_PORT=8440
+
+CMD ["python", "main.py"]

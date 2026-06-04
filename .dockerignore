@@ -1,0 +1,12 @@
+.git
+*.md
+LICENSE
+kubernetes/
+tests/
+docs/
+__pycache__/
+.env*
+*.pyc
+.github/
+.evolution/
+examples/
