@@ -207,6 +207,13 @@ class CronScheduler:
         self._kernel = kernel
         logger.info("Scheduler bound to Kernel engine")
 
+    def register_callback(self, action: str, callback):
+        """Register a custom async callback for a specific action type."""
+        if not hasattr(self, '_callbacks'):
+            self._callbacks = {}
+        self._callbacks[action] = callback
+        logger.info("Scheduler registered callback for action=%s", action)
+
     def add_job(self, schedule: dict, message: str, owner_id: str = "", action: str = "send") -> dict:
         next_ts = _next_run(schedule)
         if next_ts is None:
