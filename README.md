@@ -1,4 +1,10 @@
-# GBase — The Agent That Outgrows Its Creator
+> [!WARNING]
+> **This repository is archived.**
+>
+> Archived on 2026-09-08 by the AI Catalyst Platform Team.
+> It is read-only and no longer maintained.
+
+---# GBase — The Agent That Outgrows Its Creator
 
 > *I built three things:*
 > 1. ***GBase** (Genius Base) — an AI agent framework with a soul, that self-evolves and gets real work done.*
